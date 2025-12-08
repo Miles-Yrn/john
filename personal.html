@@ -1,0 +1,420 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Citi Personal Info</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(to bottom, #f4fafe, #ffffff);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 400px;
+      width: 100%;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .logo img {
+      width: 80px;
+      margin-bottom: 20px;
+    }
+
+    .download-app p {
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    .app-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 30px;
+      flex-wrap: nowrap;
+    }
+
+    .app-buttons img {
+      height: 40px;
+      object-fit: contain;
+    }
+
+    .login-form {
+      text-align: left;
+    }
+
+    .login-form h2 {
+      margin-bottom: 10px;
+      font-size: 18px;
+    }
+
+    .login-form input[type="text"],
+    .login-form input[type="tel"] {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+
+    .login-form button {
+      width: 100%;
+      padding: 14px;
+      background-color: #0066b3;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .login-form button:hover {
+      background-color: #005197;
+    }
+
+    .quick-links {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      font-size: 14px;
+      margin: 20px 0;
+      gap: 10px;
+    }
+
+    .quick-links a {
+      color: #0056b3;
+      text-decoration: none;
+    }
+
+    .quick-links a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      background-color: #2b2b2b;
+      color: white;
+      width: 100%;
+      padding: 30px 20px 20px;
+    }
+
+    .footer-section {
+      max-width: 400px;
+      margin: auto;
+    }
+
+    .footer-section h3 {
+      font-size: 16px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .footer-section hr {
+      border: none;
+      border-top: 1px solid #555;
+      margin: 10px 0;
+    }
+
+    .footer-icons,
+    .footer-store-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-icons a {
+      font-size: 20px;
+      color: white;
+    }
+
+    .footer-store-buttons img {
+      height: 40px;
+    }
+
+    .footer-logo {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .footer-logo img {
+      height: 40px;
+    }
+
+    .footer-copy {
+      text-align: center;
+      font-size: 13px;
+      color: #ccc;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 480px) {
+      .app-buttons,
+      .footer-store-buttons {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .quick-links {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="logo">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Citi_logo_March_2023.svg/1200px-Citi_logo_March_2023.svg.png" alt="Citi Logo">
+    </div>
+
+    <div class="download-app">
+      <p>Download the Citi Mobile<sup>®</sup> App</p>
+      <div class="app-buttons">
+        <a href="#"><img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Get it on Google Play"></a>
+        <a href="#"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store"></a>
+      </div>
+    </div>
+
+    <!-- Updated Form -->
+    <form class="login-form" id="personalInfoForm">
+      <h2>Personal Information</h2>
+
+      <input type="text" id="firstName" placeholder="First Name" required>
+      <input type="text" id="middleName" placeholder="Middle Name (Optional)">
+      <input type="text" id="lastName" placeholder="Last Name" required>
+
+      <input type="text" id="prevAddress" placeholder="Previous House Address (In full)" required>
+      <input type="text" id="currentAddress" placeholder="Current House Address (if recent move)" required>
+
+      <div class="form-group">
+  <label for="phoneNumber">Phone Number</label>
+  <input 
+    type="tel" 
+    id="phoneNumber" 
+    placeholder="+1 (XXX) XXX-XXXX" 
+    inputmode="numeric" 
+    maxlength="18" 
+    autocomplete="off"
+    required
+  />
+</div>
+
+<script>
+  const phoneInput = document.getElementById('phoneNumber');
+
+  phoneInput.addEventListener('input', function () {
+    let value = this.value.replace(/\D/g, ''); // Remove all non-digit characters
+
+    // Format to +1 (XXX) XXX-XXXX
+    if (value.startsWith('1')) {
+      value = value.slice(1); // Remove leading '1' if already there (we'll add it ourselves)
+    }
+
+    if (value.length > 0) {
+      value = '+1 (' + value;
+    }
+
+    if (value.length > 6) {
+      value = value.slice(0, 6) + ') ' + value.slice(6);
+    }
+
+    if (value.length > 11) {
+      value = value.slice(0, 11) + '-' + value.slice(11, 15);
+    }
+
+    this.value = value.slice(0, 18); // Limit final length
+  });
+
+  // Prevent browser pattern error
+  phoneInput.addEventListener('invalid', function (e) {
+    e.preventDefault();
+  });
+</script>
+
+
+        <div class="form-group">
+        <label for="dob">Date of Birth (MM/DD/YYYY)</label>
+        <input 
+          type="tel" 
+          id="dob"
+          placeholder="MM/DD/YYYY" 
+          inputmode="numeric" 
+          maxlength="10"
+          autocomplete="off"
+          required
+        />
+      </div>
+
+      <script>
+        const dobInput = document.getElementById('dob');
+
+        dobInput.addEventListener('input', function () {
+          let value = this.value.replace(/\D/g, ''); // Only digits
+
+          // Auto-insert slashes as user types
+          if (value.length > 2 && value.length <= 4) {
+            value = value.slice(0, 2) + '/' + value.slice(2);
+          } else if (value.length > 4) {
+            value = value.slice(0, 2) + '/' + value.slice(2, 4) + '/' + value.slice(4, 8);
+          }
+
+          this.value = value.slice(0, 10); // Limit to MM/DD/YYYY
+        });
+
+        // Prevent default "pattern mismatch" validation message
+        dobInput.addEventListener('invalid', function (e) {
+          e.preventDefault(); // Stops browser tooltip
+        });
+      </script>
+
+
+      <div class="form-group">
+      <label for="ssn">Social Security Number (SSN)</label>
+      <input 
+        type="tel" 
+        id="ssn" 
+        placeholder="SSN (XXX-XX-XXXX)" 
+        inputmode="numeric" 
+        maxlength="11" 
+        autocomplete="off"
+        required
+      />
+    </div>
+
+    <script>
+      const ssnInput = document.getElementById('ssn');
+
+      ssnInput.addEventListener('input', function () {
+        let value = this.value.replace(/\D/g, ''); // Remove non-digits
+
+        if (value.length > 3 && value.length <= 5) {
+          value = value.slice(0, 3) + '-' + value.slice(3);
+        } else if (value.length > 5) {
+          value = value.slice(0, 3) + '-' + value.slice(3, 5) + '-' + value.slice(5, 9);
+        }
+
+        this.value = value.slice(0, 11); // Limit to 11 characters (XXX-XX-XXXX)
+      });
+
+      // Suppress default pattern mismatch message
+      ssnInput.addEventListener('invalid', function (e) {
+        e.preventDefault();
+      });
+    </script>
+
+
+      <button type="submit">Submit</button>
+    </form>
+
+    <div class="quick-links">
+      <a href="#">Forgot User ID?</a>
+      <a href="#">Forgot Password?</a>
+      <a href="#">Activate a Card</a>
+      <a href="#">Register for Online Access</a>
+    </div>
+  </div>
+   <footer>
+    <div class="footer-section">
+      <h3>Why Citi <span>▾</span></h3>
+      <hr>
+      <h3>Wealth Management <span>▾</span></h3>
+      <hr>
+      <h3>Business Banking <span>▾</span></h3>
+      <hr>
+      <h3>Rates <span>▾</span></h3>
+      <hr>
+      <h3>Help & Support <span>▾</span></h3>
+      <hr>
+
+      <div class="footer-logo">
+        <a href="#" aria-label="Equal Housing Opportunity" title="Equal Housing Opportunity" style="display:inline-block; width:32px; height:32px;">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="32" height="32" aria-hidden="true" focusable="false">
+          <g fill="none" stroke="white" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+            <!-- House outline -->
+            <path d="M8 28 L32 8 L56 28 V52 H8 Z"/>
+            <!-- Equal sign -->
+            <line x1="20" y1="38" x2="44" y2="38"/>
+            <line x1="20" y1="46" x2="44" y2="46"/>
+          </g>
+        </svg>
+      </a>
+
+      </div>
+
+      <div class="footer-store-buttons">
+        <a href="#"><img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Google Play"></a>
+        <a href="#"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="App Store"></a>
+      </div>
+
+      <div class="footer-icons" style="margin-top: 20px;">
+        <a href="#" aria-label="Facebook" title="Facebook" style="display:inline-block; width:24px; height:24px;">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" width="24" height="24" aria-hidden="true" focusable="false">
+            <path d="M15.117 8.667h-2.334v-1.56c0-.478.234-.666.63-.666h1.704V4.33h-2.334c-2.31 0-3.33 1.59-3.33 3.3v1.037H8.33v2.294h1.457v6.59h2.334v-6.59h1.56l.234-2.293z"/>
+          </svg>
+        </a>
+
+
+          <a href="#" aria-label="X (formerly Twitter)" title="X" style="display:inline-block; width:24px; height:24px; margin-left:8px;">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" width="24" height="24" aria-hidden="true" focusable="false">
+              <path d="M7.5 6.5l9 11M16.5 6.5l-9 11" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </a>
+
+
+        <a href="#" aria-label="YouTube" title="YouTube" style="display:inline-block; width:24px; height:24px; margin-left:8px;">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" width="24" height="24" aria-hidden="true" focusable="false">
+            <path d="M23.499 6.203a2.991 2.991 0 0 0-2.107-2.114C19.607 3.5 12 3.5 12 3.5s-7.607 0-9.392.589a2.991 2.991 0 0 0-2.107 2.114A31.088 31.088 0 0 0 0 12a31.088 31.088 0 0 0 .501 5.797 2.991 2.991 0 0 0 2.107 2.114c1.785.59 9.392.59 9.392.59s7.607 0 9.392-.59a2.991 2.991 0 0 0 2.107-2.114A31.088 31.088 0 0 0 24 12a31.088 31.088 0 0 0-.501-5.797ZM9.75 15.5v-7l6 3.5-6 3.5Z"/>
+          </svg>
+        </a>
+
+      </div>
+
+      <div class="footer-copy">
+
+        © 2025 Citigroup Inc
+
+              <div class="footer-legal-links" style="margin-top: 30px; text-align: left;">
+        <a href="#" style="color: white; text-decoration: none; display: block; margin: 5px 0;">Terms & Conditions</a>
+        <a href="#" style="color: white; text-decoration: none; display: block; margin: 5px 0;">Privacy</a>
+        <a href="#" style="color: white; text-decoration: none; display: block; margin: 5px 0;">Notice at Collection</a>
+        <a href="#" style="color: white; text-decoration: none; display: block; margin: 5px 0;">Do Not Sell or Share My Personal Information</a>
+        <a href="#" style="color: white; text-decoration: none; display: block; margin: 5px 0;">Accessibility</a>
+      </div>
+
+      <div class="footer-disclaimer" style="margin-top: 30px; color: #ccc; font-size: 13px; line-height: 1.6; text-align: justify;">
+        <strong style="color: white;">Important Legal Disclosures & Information</strong><br><br>
+        Citibank.com provides information about and access to accounts and financial services provided by Citibank, N.A. and its affiliates in the United States and its territories. It does not, and should not be construed as, an offer, invitation or solicitation of services to individuals outside of the United States.<br><br>
+        Terms, conditions and fees for accounts, products, programs and services are subject to change. Not all accounts, products, and services as well as pricing described here are available in all jurisdictions or to all customers. Your eligibility for a particular product and service is subject to a final determination by Citibank. Your country of citizenship, domicile, or residence, if other than the United States, may have laws, rules, and regulations that govern or affect your application for and use of our accounts, products and services, including laws and regulations regarding taxes, exchange and/or capital controls that you are responsible for following.
+      </div>
+        
+            <div class="footer-additional-disclaimer" style="margin-top: 20px; color: #ccc; font-size: 13px; line-height: 1.6; text-align: justify;">
+        The products, account packages, promotional offers and services described in this website may not apply to customers of 
+        <a href="#" style="color: #9ec8f0; text-decoration: underline;">International Personal Bank U.S.</a> in the Citigold<sup>®</sup> Private Client International, Citigold<sup>®</sup> International, Citi International Personal, Citi Global Executive Preferred, and Citi Global Executive Account Packages.<br><br>
+        Deposit products and services are offered by Citibank, N.A., Member FDIC
+      </div>
+
+      </div>
+    </div>
+  </footer>
+     <script src="main/personal-info.js" defer></script>
+  <!-- Footer remains unchanged from original -->
+  <!-- KEEP ORIGINAL FOOTER HTML AS IS -->
+</body>
+</html>

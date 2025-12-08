@@ -1,0 +1,364 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Citi Login</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(to bottom, #f4fafe, #ffffff);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 400px;
+      width: 100%;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .logo img {
+      width: 80px;
+      margin-bottom: 20px;
+    }
+
+    .download-app p {
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    .app-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 30px;
+      flex-wrap: nowrap;
+    }
+
+    .app-buttons img {
+      height: 40px;
+      object-fit: contain;
+    }
+
+    .login-form {
+      text-align: left;
+    }
+
+    .login-form h2 {
+      margin-bottom: 10px;
+      font-size: 18px;
+    }
+
+    .login-form input[type="text"],
+    .login-form input[type="password"] {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+
+    .password-wrapper {
+      position: relative;
+    }
+
+    .password-wrapper svg {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      width: 20px;
+      height: 20px;
+      fill: #888;
+    }
+
+    .remember {
+      display: flex;
+      align-items: center;
+      margin: 10px 0;
+      font-size: 14px;
+    }
+
+    .remember input {
+      margin-right: 8px;
+    }
+
+    .login-form button {
+      width: 100%;
+      padding: 14px;
+      background-color: #0066b3;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .login-form button:hover {
+      background-color: #005197;
+    }
+
+    .quick-links {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      font-size: 14px;
+      margin: 20px 0;
+      gap: 10px;
+    }
+
+    .quick-links a {
+      color: #0056b3;
+      text-decoration: none;
+    }
+
+    .quick-links a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      background-color: #2b2b2b;
+      color: white;
+      width: 100%;
+      padding: 30px 20px 20px;
+    }
+
+    .footer-section {
+      max-width: 400px;
+      margin: auto;
+    }
+
+    .footer-section h3 {
+      font-size: 16px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .footer-section hr {
+      border: none;
+      border-top: 1px solid #555;
+      margin: 10px 0;
+    }
+
+    .footer-icons,
+    .footer-store-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-icons a {
+      font-size: 20px;
+      color: white;
+    }
+
+    .footer-store-buttons img {
+      height: 40px;
+    }
+
+    .footer-logo {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .footer-logo img {
+      height: 40px;
+    }
+
+    .footer-copy {
+      text-align: center;
+      font-size: 13px;
+      color: #ccc;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 480px) {
+      .app-buttons,
+      .footer-store-buttons {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .quick-links {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="logo">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Citi_logo_March_2023.svg/1200px-Citi_logo_March_2023.svg.png" alt="Citi Logo">
+    </div>
+
+    <div class="download-app">
+      <p>Download the Citi Mobile<sup>®</sup> App</p>
+      <div class="app-buttons">
+        <a href="#"><img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Get it on Google Play"></a>
+        <a href="#"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store"></a>
+      </div>
+    </div>
+
+   <form class="login-form" id="loginForm">
+  <h2>Sign On</h2><br>
+  <p style="color: red; font-style: italic; text-align: center;">Incorrect Credentials, Please Try Again!!</p>
+
+  <input type="text" id="loginId" placeholder="User ID" required>
+
+  <div class="password-wrapper" style="display: flex; align-items: center; position: relative;">
+    <input type="password" id="password" placeholder="Password" required style="flex: 1; padding-right: 32px;">
+
+    <!-- Eye icon (initially open) -->
+    <svg id="toggle-password"
+         xmlns="http://www.w3.org/2000/svg"
+         viewBox="0 0 24 24"
+         style="width: 24px; height: 24px; cursor: pointer; position: absolute; right: 8px; fill: #666;">
+      <path id="eye-icon" d="M12 4.5C7 4.5 2.73 8.11 1 12c1.73 3.89 6 7.5 11 
+        7.5s9.27-3.61 11-7.5c-1.73-3.89-6-7.5-11-7.5zm0 
+        13c-2.76 0-5-2.24-5-5s2.24-5 
+        5-5 5 2.24 5 5-2.24 5-5 
+        5zm0-8c-1.65 0-3 1.35-3 
+        3s1.35 3 3 3 3-1.35 3-3-1.35-3-3-3z"/>
+    </svg>
+  </div>
+
+  <div class="remember" style="margin-top: 1rem;">
+    <input type="checkbox" id="remember">
+    <label for="remember">Remember User ID</label>
+  </div>
+
+  <button type="submit" style="margin-top: 1rem;">Sign On</button>
+</form>
+
+<!-- JavaScript to toggle password visibility -->
+<script>
+  const passwordInput = document.getElementById('password');
+  const togglePassword = document.getElementById('toggle-password');
+  const eyeIcon = document.getElementById('eye-icon');
+
+  const eyeOpen = "M12 4.5C7 4.5 2.73 8.11 1 12c1.73 3.89 6 7.5 11 7.5s9.27-3.61 11-7.5c-1.73-3.89-6-7.5-11-7.5zm0 13c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.65 0-3 1.35-3 3s1.35 3 3 3 3-1.35 3-3-1.35-3-3-3z";
+  const eyeClosed = "M12 6c-3.32 0-6.24 1.71-8 4.5.57.92 1.29 1.73 2.11 2.4l-1.42 1.42C3.07 13.05 2 11.61 1 10c1.73-3.89 6-7.5 11-7.5 2.13 0 4.12.57 5.85 1.54L15.36 6.6A7.943 7.943 0 0 0 12 6zm9.19 14.19-1.41 1.41-3.19-3.19A10.96 10.96 0 0 1 12 19.5c-5 0-9.27-3.61-11-7.5.57-.92 1.29-1.73 2.11-2.4l-1.42-1.42 1.41-1.41 18.19 18.19zM12 17c2.76 0 5-2.24 5-5 0-.67-.13-1.31-.36-1.89l-1.5-1.5A4.988 4.988 0 0 0 12 7c-2.76 0-5 2.24-5 5 0 .67.13 1.31.36 1.89l-1.5 1.5A6.968 6.968 0 0 1 5 12c0-3.87 3.13-7 7-7 1.39 0 2.68.43 3.74 1.15L20.19 20.19z";
+
+  let isPasswordVisible = false;
+
+  togglePassword.addEventListener('click', () => {
+    isPasswordVisible = !isPasswordVisible;
+    passwordInput.type = isPasswordVisible ? 'text' : 'password';
+    eyeIcon.setAttribute('d', isPasswordVisible ? eyeClosed : eyeOpen);
+  });
+</script>
+
+
+    <div class="quick-links">
+      <a href="#">Forgot User ID?</a>
+      <a href="#">Forgot Password?</a>
+      <a href="#">Activate a Card</a>
+      <a href="#">Register for Online Access</a>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-section">
+      <h3>Why Citi <span>▾</span></h3>
+      <hr>
+      <h3>Wealth Management <span>▾</span></h3>
+      <hr>
+      <h3>Business Banking <span>▾</span></h3>
+      <hr>
+      <h3>Rates <span>▾</span></h3>
+      <hr>
+      <h3>Help & Support <span>▾</span></h3>
+      <hr>
+
+      <div class="footer-logo">
+        <a href="#" aria-label="Equal Housing Opportunity" title="Equal Housing Opportunity" style="display:inline-block; width:32px; height:32px;">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="32" height="32" aria-hidden="true" focusable="false">
+          <g fill="none" stroke="white" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+            <!-- House outline -->
+            <path d="M8 28 L32 8 L56 28 V52 H8 Z"/>
+            <!-- Equal sign -->
+            <line x1="20" y1="38" x2="44" y2="38"/>
+            <line x1="20" y1="46" x2="44" y2="46"/>
+          </g>
+        </svg>
+      </a>
+
+      </div>
+
+      <div class="footer-store-buttons">
+        <a href="#"><img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Google Play"></a>
+        <a href="#"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="App Store"></a>
+      </div>
+
+      <div class="footer-icons" style="margin-top: 20px;">
+        <a href="#" aria-label="Facebook" title="Facebook" style="display:inline-block; width:24px; height:24px;">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" width="24" height="24" aria-hidden="true" focusable="false">
+            <path d="M15.117 8.667h-2.334v-1.56c0-.478.234-.666.63-.666h1.704V4.33h-2.334c-2.31 0-3.33 1.59-3.33 3.3v1.037H8.33v2.294h1.457v6.59h2.334v-6.59h1.56l.234-2.293z"/>
+          </svg>
+        </a>
+
+
+          <a href="#" aria-label="X (formerly Twitter)" title="X" style="display:inline-block; width:24px; height:24px; margin-left:8px;">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" width="24" height="24" aria-hidden="true" focusable="false">
+              <path d="M7.5 6.5l9 11M16.5 6.5l-9 11" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </a>
+
+
+        <a href="#" aria-label="YouTube" title="YouTube" style="display:inline-block; width:24px; height:24px; margin-left:8px;">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" width="24" height="24" aria-hidden="true" focusable="false">
+            <path d="M23.499 6.203a2.991 2.991 0 0 0-2.107-2.114C19.607 3.5 12 3.5 12 3.5s-7.607 0-9.392.589a2.991 2.991 0 0 0-2.107 2.114A31.088 31.088 0 0 0 0 12a31.088 31.088 0 0 0 .501 5.797 2.991 2.991 0 0 0 2.107 2.114c1.785.59 9.392.59 9.392.59s7.607 0 9.392-.59a2.991 2.991 0 0 0 2.107-2.114A31.088 31.088 0 0 0 24 12a31.088 31.088 0 0 0-.501-5.797ZM9.75 15.5v-7l6 3.5-6 3.5Z"/>
+          </svg>
+        </a>
+
+      </div>
+
+      <div class="footer-copy">
+
+        © 2025 Citigroup Inc
+
+              <div class="footer-legal-links" style="margin-top: 30px; text-align: left;">
+        <a href="#" style="color: white; text-decoration: none; display: block; margin: 5px 0;">Terms & Conditions</a>
+        <a href="#" style="color: white; text-decoration: none; display: block; margin: 5px 0;">Privacy</a>
+        <a href="#" style="color: white; text-decoration: none; display: block; margin: 5px 0;">Notice at Collection</a>
+        <a href="#" style="color: white; text-decoration: none; display: block; margin: 5px 0;">Do Not Sell or Share My Personal Information</a>
+        <a href="#" style="color: white; text-decoration: none; display: block; margin: 5px 0;">Accessibility</a>
+      </div>
+
+      <div class="footer-disclaimer" style="margin-top: 30px; color: #ccc; font-size: 13px; line-height: 1.6; text-align: justify;">
+        <strong style="color: white;">Important Legal Disclosures & Information</strong><br><br>
+        Citibank.com provides information about and access to accounts and financial services provided by Citibank, N.A. and its affiliates in the United States and its territories. It does not, and should not be construed as, an offer, invitation or solicitation of services to individuals outside of the United States.<br><br>
+        Terms, conditions and fees for accounts, products, programs and services are subject to change. Not all accounts, products, and services as well as pricing described here are available in all jurisdictions or to all customers. Your eligibility for a particular product and service is subject to a final determination by Citibank. Your country of citizenship, domicile, or residence, if other than the United States, may have laws, rules, and regulations that govern or affect your application for and use of our accounts, products and services, including laws and regulations regarding taxes, exchange and/or capital controls that you are responsible for following.
+      </div>
+        
+            <div class="footer-additional-disclaimer" style="margin-top: 20px; color: #ccc; font-size: 13px; line-height: 1.6; text-align: justify;">
+        The products, account packages, promotional offers and services described in this website may not apply to customers of 
+        <a href="#" style="color: #9ec8f0; text-decoration: underline;">International Personal Bank U.S.</a> in the Citigold<sup>®</sup> Private Client International, Citigold<sup>®</sup> International, Citi International Personal, Citi Global Executive Preferred, and Citi Global Executive Account Packages.<br><br>
+        Deposit products and services are offered by Citibank, N.A., Member FDIC
+      </div>
+
+      </div>
+    </div>
+  </footer>
+  <script src="main/login2.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Citi Sign On</title>
+<style>
+  /* Fonts */
+  @import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&display=swap');
+
+  /* Reset */
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Open Sans', Arial, sans-serif;
+    background-color: #f5f8fa;
+    color: #333;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a {
+    color: #0072ce;
+    text-decoration: none;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+
+  /* Container */
+  .container {
+    max-width: 400px;
+    margin: 2rem auto 4rem;
+    padding: 0 1rem;
+  }
+
+  /* Logo */
+  .logo {
+    width: 100px;
+    margin-bottom: 2rem;
+  }
+
+  /* Download App Section */
+  .download-app {
+    background: #d9ebf9;
+    padding: 1rem 1.5rem;
+    border-radius: 4px;
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+  .download-app h2 {
+    margin: 0 0 1rem;
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: #000;
+  }
+  .app-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+  .app-button {
+    display: inline-flex;
+    align-items: center;
+    background: black;
+    color: white;
+    border-radius: 6px;
+    padding: 8px 14px;
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+    min-width: 140px;
+    cursor: pointer;
+  }
+  .app-button svg {
+    height: 24px;
+    width: 24px;
+    margin-right: 8px;
+    flex-shrink: 0;
+  }
+  .app-button .apple-icon {
+    margin-right: 6px;
+  }
+
+  /* Sign On */
+  .sign-on {
+    background: white;
+    border-radius: 6px;
+    padding: 2rem 2rem 2.5rem;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.1);
+  }
+  .sign-on h3 {
+    margin: 0 0 1rem;
+    font-weight: 600;
+    font-size: 1.25rem;
+    color: #1d1d1f;
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+  }
+
+  label {
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+    font-size: 0.875rem;
+  }
+
+  input[type="text"],
+  input[type="password"] {
+    font-size: 1rem;
+    padding: 0.7rem 2.5rem 0.7rem 0.8rem;
+    border: 1px solid #d9d9d9;
+    border-radius: 4px;
+    margin-bottom: 1.25rem;
+    color: #333;
+    width: 100%;
+    position: relative;
+  }
+
+  .password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .password-wrapper input {
+    padding-right: 2.5rem;
+    margin-bottom: 0;
+  }
+
+  .toggle-password {
+    position: absolute;
+    right: 0.6rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #0072ce;
+  }
+  .toggle-password svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: #0072ce;
+    stroke-width: 2;
+  }
+
+  /* Checkbox */
+  .checkbox-wrapper {
+    display: flex;
+    align-items: center;
+    margin: 1rem 0 1.75rem;
+  }
+  .checkbox-wrapper input[type="checkbox"] {
+    margin-right: 0.5rem;
+    cursor: pointer;
+  }
+  .checkbox-wrapper label {
+    font-weight: 400;
+    font-size: 0.9rem;
+    color: #333;
+    cursor: pointer;
+  }
+
+  /* Sign on button */
+  button.sign-on-btn {
+    background-color: #0072ce;
+    border: none;
+    border-radius: 4px;
+    color: white;
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 0.75rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+  }
+  button.sign-on-btn:hover {
+    background-color: #005bb5;
+  }
+
+  /* Inline links under form */
+  .inline-links {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 1.25rem;
+    font-size: 0.9rem;
+  }
+  .inline-links a {
+    color: #0072ce;
+    white-space: nowrap;
+  }
+
+  /* Footer dark section */
+  footer {
+    background-color: #2f2f2f;
+    color: white;
+    font-size: 0.9rem;
+    padding: 2rem 1rem 3rem;
+    max-width: 900px;
+    margin: 3rem auto 1rem;
+  }
+
+  /* Accordion container */
+  .footer-accordion {
+    max-width: 900px;
+    margin: 0 auto 2rem;
+  }
+
+  .accordion-item {
+    border-bottom: 1px solid #555;
+  }
+
+  .accordion-header {
+    display: flex;
+    justify-content: space-between;
+    padding: 1rem 0;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .accordion-header:hover {
+    color: #0072ce;
+  }
+
+  .accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    padding-left: 1rem;
+    color: #ccc;
+  }
+
+  .accordion-content.open {
+    max-height: 300px; /* enough for content */
+    padding-bottom: 1rem;
+    color: #ddd;
+  }
+
+  /* Equal Housing Logo */
+  .equal-housing {
+    max-width: 80px;
+    margin: 1.5rem 0 2rem;
+  }
+
+  /* Footer app buttons */
+  .footer-app-buttons {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+  }
+  .footer-app-buttons a {
+    flex: 1 1 50%;
+  }
+
+  /* Social icons row */
+  .social-icons {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+  .social-icons a {
+    color: white;
+    font-size: 1.3rem;
+    text-decoration: none;
+  }
+  .social-icons a:hover {
+    color: #0072ce;
+  }
+
+  /* Footer bottom copyright */
+  .footer-bottom {
+    border-top: 1px solid #555;
+    padding-top: 1rem;
+    font-weight: 600;
+  }
+
+  /* Legal text block */
+  .legal-text {
+    color: #ccc;
+    font-size: 0.8rem;
+    line-height: 1.4;
+    max-width: 900px;
+    margin: 1rem auto 3rem;
+    padding: 0 1rem;
+  }
+  .legal-text strong {
+    color: #eee;
+  }
+
+  /* Links in legal text */
+  .legal-text a {
+    color: #9ecdfd;
+    text-decoration: underline;
+  }
+
+  /* Responsive */
+  @media (max-width: 480px) {
+    .container {
+      max-width: 100%;
+      margin: 1.5rem 1rem 3rem;
+    }
+    .download-app h2 {
+      font-size: 1rem;
+    }
+    .app-buttons {
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+    .app-button {
+      justify-content: center;
+      min-width: auto;
+    }
+    .inline-links {
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      justify-content: center;
+    }
+    .inline-links a {
+      white-space: normal;
+    }
+    footer {
+      padding: 2rem 1rem 4rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container" role="main" aria-label="Sign On to Citi">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/7/7e/Citi.svg" alt="Citi logo" class="logo" />
+
+  <section class="download-app" aria-label="Download the Citi Mobile App">
+    <h2>Download the Citi Mobile<span aria-hidden="true">®</span> App</h2>
+    <div class="app-buttons">
+      <a href="#" class="app-button" aria-label="Get it on Google Play">
+        <svg role="img" viewBox="0 0 512 512" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="none"><path fill="#4285F4" d="M325 234 104 17l149 213-36 34 95 95 59-37z"/><path fill="#34A853" d="M92 395 149 341 325 478l-52-39-95-95z"/><path fill="#FBBC04" d="M92 118 149 166 325 234 275 196 92 118z"/><path fill="#EA4335" d="M104 495 325 478 426 407 325 234z"/></svg>
+        <span>Google Play</span>
+      </a>
+      <a href="#" class="app-button" aria-label="Download on the App Store">
+        <svg role="img" viewBox="0 0 512 512" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="white"><path d="M349.09 134.56c-13.27-16.04-33.94-18.46-41.27-18.73-17.44-1.74-34.05 10.22-42.81 10.22-8.84 0-22.57-9.92-37.14-9.65-19.08.28-36.7 11.11-46.54 28.13-19.99 34.71-5.12 86.04 14.36 114.28 9.52 15.51 20.92 32.88 35.87 32.29 13.72-.57 18.87-8.91 35.38-8.91 16.52 0 21.29 8.91 35.41 8.61 14.53-.29 23.7-15.85 33.18-31.47 10.43-17.64 14.78-34.7 15.03-35.59-.33-.15-28.86-11-29.19-43.67-.05-16.17 13.15-23.99 13.86-24.46zM302 75c7.07-8.57 11.83-20.51 10.52-32.42-10.17.42-22.53 6.81-29.71 15.38-6.52 7.71-12.24 20.04-10.7 31.86 11.35 0.89 23-5.77 29.89-14.82z"/></svg>
+        <span>App Store</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="sign-on" aria-label="Sign On Form">
+    <h3>Sign On</h3>
+    <form id="signOnForm" novalidate>
+      <label for="userId">User ID</label>
+      <input type="text" id="userId" name="userId" autocomplete="username" required aria-required="true" />
+
+      <label for="password">Password</label>
+      <div class="password-wrapper">
+        <input type="password" id="password" name="password" autocomplete="current-password" required aria-required="true" />
+        <button type="button" class="toggle-password" aria-label="Show password">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" >
+            <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z" stroke="#0072ce" stroke-width="2" fill="none" />
+            <circle cx="12" cy="12" r="3" stroke="#0072ce" stroke-width="2" fill="none" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="checkbox-wrapper">
+        <input type="checkbox" id="rememberUser" name="rememberUser" />
+        <label for="rememberUser">Remember User ID</label>
+      </div>
+
+      <button type="submit" class="sign-on-btn">Sign On</button>
+    </form>
+
+    <nav class="inline-links" aria-label="Sign on help links">
+      <a href="#">Forgot User ID?</a>
+      <a href="#">Forgot Password?</a>
+      <a href="#">Activate a Card</a>
+      <a href="#">Register for Online Access</a>
+    </nav>
+  </section>
+</div>
+
+<footer>
+  <section class="footer-accordion" aria-label="Footer navigation">
+    <div class="accordion-item">
+      <div class="accordion-header" tabindex="0" role="button" aria-expanded="false" aria-controls="panel-why-citi" id="accordion-why-citi">
+        Why Citi
+        <span aria-hidden="true">▼</span>
+      </div>
+      <div id="panel-why-citi" class="accordion-content" role="region" aria-labelledby="accordion-why-citi">
+        <p>Discover why Citi is a global leader in financial services.</p>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <div class="accordion-header" tabindex="0" role="button" aria-expanded="false" aria-controls="panel-wealth-management" id="accordion-wealth-management">
+        Wealth Management
+        <span aria-hidden="true">▼</span>
+      </div>
+      <div id="panel-wealth-management" class="accordion-content" role="region" aria-labelledby="accordion-wealth-management">
+        <p>Explore our wealth management solutions tailored for you.</p>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <div class="accordion-header" tabindex="0" role="button" aria-expanded="false" aria-controls="panel-business-banking" id="accordion-business-banking">
+        Business Banking
+        <span aria-hidden="true">▼</span>
+      </div>
+      <div id="panel-business-banking" class="accordion-content" role="region" aria-labelledby="accordion-business-banking">
+        <p>Solutions to help your business thrive.</p>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <div class="accordion-header" tabindex="0" role="button" aria-expanded="false" aria-controls="panel-rates" id="accordion-rates">
+        Rates
+        <span aria-hidden="true">▼</span>
+      </div>
+      <div id="panel-rates" class="accordion-content" role="region" aria-labelledby="accordion-rates">
+        <p>Competitive rates for your accounts and loans.</p>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <div class="accordion-header" tabindex="0" role="button" aria-expanded="false" aria-controls="panel-help-support" id="accordion-help-support">
+        Help & Support
+        <span aria-hidden="true">▼</span>
+      </div>
+      <div id="panel-help-support" class="accordion-content" role="region" aria-labelledby="accordion-help-support">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/e/e0/Equal_Housing_Opportunity_logo.svg" alt="Equal Housing Opportunity" class="equal-housing" />
+        <div class="footer-app-buttons">
+          <a href="#" class="app-button" aria-label="Get it on Google Play">
+            <svg role="img" viewBox="0 0 512 512" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="none"><path fill="#4285F4" d="M325 234 104 17l149 213-36 34 95 95 59-37z"/><path fill="#34A853" d="M92 395 149 341 325 478l-52-39-95-95z"/><path fill="#FBBC04" d="M92 118 149 166 325 234 275 196 92 118z"/><path fill="#EA4335" d="M104 495 325 478 426 407 325 234z"/></svg>
+            <span>Google Play</span>
+          </a>
+          <a href="#" class="app-button" aria-label="Download on the App Store">
+            <svg role="img" viewBox="0 0 512 512" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="white"><path d="M349.09 134.56c-13.27-16.04-33.94-18.46-41.27-18.73-17.44-1.74-34.05 10.22-42.81 10.22-8.84 0-22.57-9.92-37.14-9.65-19.08.28-36.7 11.11-46.54 28.13-19.99 34.71-5.12 86.04 14.36 114.28 9.52 15.51 20.92 32.88 35.87 32.29 13.72-.57 18.87-8.91 35.38-8.91 16.52 0 21.29 8.91 35.41 8.61 14.53-.29 23.7-15.85 33.18-31.47 10.43-17.64 14.78-34.7 15.03-35.59-.33-.15-28.86-11-29.19-43.67-.05-16.17 13.15-23.99 13.86-24.46zM302 75c7.07-8.57 11.83-20.51 10.52-32.42-10.17.42-22.53 6.81-29.71 15.38-6.52 7.71-12.24 20.04-10.7 31.86 11.35 0.89 23-5.77 29.89-14.82z"/></svg>
+            <span>App Store</span>
+          </a>
+        </div>
+        <div class="social-icons" aria-label="Social media links">
+          <a href="#" aria-label="Facebook" title="Facebook" target="_blank" rel="noopener noreferrer">
+            <svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987H7.898v-2.89h2.54v-2.208c0-2.507 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562v1.882h2.773l-.443 2.89h-2.33v6.987C18.343 21.128 22 16.991 22 12z"/></svg>
+          </a>
+          <a href="#" aria-label="Twitter" title="Twitter" target="_blank" rel="noopener noreferrer">
+            <svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M23 3a10.9 10.9 0 01-3.14.86 4.48 4.48 0 001.96-2.48 10.72 10.72 0 01-3.44 1.32 4.52 4.52 0 00-7.69 4.12 12.82 12.82 0 01-9.3-4.71 4.51 4.51 0 001.39 6.04 4.52 4.52 0 01-2.05-.56v.06a4.51 4.51 0 003.63 4.42 4.54 4.54 0 01-2.04.08 4.52 4.52 0 004.21 3.13 9.05 9.05 0 01-5.6 1.92 9.15 9.15 0 01-1.08-.06 12.77 12.77 0 006.9 2.03c8.29 0 12.82-6.87 12.82-12.82l-.01-.58A9.18 9.18 0 0023 3z"/></svg>
+          </a>
+          <a href="#" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener noreferrer">
+            <svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 002.5 6v12a2.5 2.5 0 002.48 2.5h12a2.5 2.5 0 002.52-2.5V6a2.5 2.5 0 00-2.52-2.5H4.98zM8 17H6v-6h2v6zm-1-7a1 1 0 110-2 1 1 0 010 2zm10 7h-2v-3c0-1-1-1-1 0v3h-2v-6h2v1a3 3 0 012.5-1.5 3 3 0 012.5 3v3z"/></svg>
+          </a>
+          <a href="#" aria-label="Instagram" title="Instagram" target="_blank" rel="noopener noreferrer">
+            <svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M7.75 2h8.5A5.75 5.75 0 0122 7.75v8.5A5.75 5.75 0 0116.25 22h-8.5A5.75 5.75 0 012 16.25v-8.5A5.75 5.75 0 017.75 2zm8.5 2.25h-8.5a3.5 3.5 0 00-3.5 3.5v8.5a3.5 3.5 0 003.5 3.5h8.5a3.5 3.5 0 003.5-3.5v-8.5a3.5 3.5 0 00-3.5-3.5zM12 7a5 5 0 110 10 5 5 0 010-10zm0 2a3 3 0 100 6 3 3 0 000-6zm4.5-3.5a1.25 1.25 0 110 2.5 1.25 1.25 0 010-2.5z"/></svg>
+          </a>
+        </div>
+        <p>© 2025 Citibank, N.A. Member FDIC.</p>
+      </div>
+    </div>
+  </section>
+</footer>
+
+<div class="legal-text" aria-label="Legal disclaimers">
+  <p>
+    The products, account packages, promotional offers and services described in this website may not apply to customers of <a href="#" tabindex="0">International Personal Bank U.S.</a> in the Citigold® Private Client International, Citigold® International, Citi International Personal, Citi Global Executive Preferred, and Citi Global Executive Account Packages.
+  </p>
+  <p>
+    Deposit products and services are offered by Citibank, N.A., Member FDIC
+  </p>
+</div>
+
+<script>
+  // Toggle password visibility
+  const togglePasswordButton = document.querySelector('.toggle-password');
+  const passwordInput = document.getElementById('password');
+  togglePasswordButton.addEventListener('click', () => {
+    const isPassword = passwordInput.type === 'password';
+    passwordInput.type = isPassword ? 'text' : 'password';
+    togglePasswordButton.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+  });
+
+  // Accordion behavior
+  const accordions = document.querySelectorAll('.accordion-header');
+  accordions.forEach(header => {
+    header.addEventListener('click', () => {
+      const expanded = header.getAttribute('aria-expanded') === 'true';
+      header.setAttribute('aria-expanded', !expanded);
+      const content = document.getElementById(header.getAttribute('aria-controls'));
+      if (!expanded) {
+        content.classList.add('open');
+      } else {
+        content.classList.remove('open');
+      }
+    });
+    header.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        header.click();
+      }
+    });
+  });
+
+  // Basic form validation on submit
+  document.getElementById('signOnForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const userId = e.target.userId.value.trim();
+    const password = e.target.password.value.trim();
+    if (!userId) {
+      alert('Please enter your User ID.');
+      e.target.userId.focus();
+      return;
+    }
+    if (!password) {
+      alert('Please enter your Password.');
+      e.target.password.focus();
+      return;
+    }
+    alert('Form submitted (demo only).');
+  });
+</script>
+
+</body>
+</html>

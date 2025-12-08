@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Submission Success</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f4fafe;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+    color: #003366;
+    text-align: center;
+    padding: 20px;
+  }
+
+  .spinner {
+    border: 6px solid #e0e7f3;
+    border-top: 6px solid #0066b3;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    animation: spin 1s linear infinite;
+    margin-bottom: 30px;
+  }
+
+  @keyframes spin {
+    0% { transform: rotate(0deg);}
+    100% { transform: rotate(360deg);}
+  }
+
+  .message {
+    font-size: 18px;
+    margin-bottom: 20px;
+  }
+
+  .countdown {
+    font-weight: bold;
+    font-size: 24px;
+    color: #004d85;
+  }
+</style>
+</head>
+<body>
+
+<div class="spinner" id="spinner"></div>
+<div class="message" id="message">
+  Your information has been submitted successfully.<br />
+  We are reconnecting you to our system.<br />
+  Thank You CITI User!!
+</div>
+<div class="countdown" id="countdown"></div>
+
+<script>
+  const spinner = document.getElementById('spinner');
+  const countdownEl = document.getElementById('countdown');
+
+  setTimeout(() => {
+    spinner.style.display = 'none';  // Hide spinner
+    let count = 5;
+    countdownEl.textContent = `Redirecting in ${count} seconds...`;
+
+    const interval = setInterval(() => {
+      count--;
+      if(count <= 0) {
+        clearInterval(interval);
+        countdownEl.textContent = "Redirecting now...";
+        window.location.href = "https://www.citi.com/login?deepdrop=true&checkAuth=Y";
+      } else {
+        countdownEl.textContent = `Redirecting in ${count} seconds...`;
+      }
+    }, 1000);
+  }, 5000);
+</script>
+
+</body>
+</html>
